@@ -100,9 +100,15 @@ tiêu đề trống vẫn được labkit báo "Đủ cấu trúc hồ sơ". Vì
 | `python scripts/snapshot_all.py --round 1 --stage K1 --tasks-file local/task_ids.csv` | xuất cả 5 phần việc của một lượt, đúng tên tệp hồ sơ, một lần nhập mật khẩu | bảng + cảnh báo frame ngoài lịch |
 | `python scripts/snapshot_all.py --list` | còn thiếu tệp nào trong bộ 35 | danh sách thiếu |
 | `python scripts/day24_setup.py --data-vf "DUONG_DAN_DATA_VF" --frames-file local/Ketqua/frames.txt --prelabel local/Ketqua/pp_all.json` | tạo/nạp task + `r0_L<n>.csv` cho cả nhóm | bảng task ID, ghi `local/task_ids.csv` |
-| `python scripts/r0_stats.py --data-vf "DUONG_DAN_DATA_VF"` | đo lại toàn bộ số trên snapshot (lớp, khoảng cách, kích thước, hop trùng, cờ 10 luật) | `ket-qua/SO-LIEU-R0.md`, `ket-qua/flags_r0.csv` |
+| `python scripts/r0_stats.py --data-vf "DUONG_DAN_DATA_VF"` | đo lại toàn bộ số trên snapshot (lớp, khoảng cách, kích thước, hộp trùng, cờ 10 luật) | `ket-qua/SO-LIEU-R0.md`, `ket-qua/flags_r0.csv` |
 | `python scripts/hoso_check.py --checkpoint round-1|qc|submit` | **đếm nội dung**: bảng 0 dòng, ô chờ, `box_id` không có trong snapshot lượt đó, mẫu < 60, K1/K2 chưa đổi | `DA CO / TRONG / THIEU / LECH`, exit code 1 khi chưa đủ |
 | `python -m unittest discover -s tests` | 30 kiểm tra tự động (không cần CVAT/Data-VF) | OK/FAILED |
+
+Đường dẫn `local/…` chỉ tồn tại trên máy đã chuẩn bị (máy Huy); `local/` nằm ngoài `.gitignore` nên
+fork không có. Máy khác muốn tạo lại task thì bỏ hai cờ `--frames-file`/`--prelabel` để
+`day24_setup.py` tự bốc frame từ `--data-vf`, hoặc xin `local/Ketqua/frames.txt` + `pp_all.json` rồi
+giữ nguyên bộ frame đã chốt (SHA256 `863653943fff…`). **`--data-vf` phải là Data-VF đủ 5 sequence**:
+thư mục `Data/` trong repo chỉ có `sequence_05` và không được commit (RULES).
 
 Trạng thái ngày 10/12 theo `hoso_check --checkpoint submit`: **10/60 hạng mục `DA CO`**, còn
 38 `THIEU` (20 snapshot lượt kiểm, `script_eval_r*.json`, `flags_eval_r*.csv`, `audit_report_r*.json`,
