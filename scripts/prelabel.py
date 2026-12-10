@@ -20,6 +20,7 @@ import math
 import os
 from pathlib import Path
 import re
+import sys
 
 FIELDS = "frame,id,class,x,y,z,l,w,h,yaw,occluded".split(",")
 CLASSES = {"Car", "Truck", "Bus", "Cyclist", "Pedestrian"}
@@ -175,6 +176,9 @@ def cmd_cost(args):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("to-csv", help="JSON của pp_prelabel.py -> snapshot CSV")

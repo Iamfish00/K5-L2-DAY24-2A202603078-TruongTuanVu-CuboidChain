@@ -5,6 +5,7 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
+import sys
 
 
 def read_rows(path, required):
@@ -16,6 +17,9 @@ def read_rows(path, required):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
     parser.add_argument("--schedule", type=Path, required=True, help="CSV theo vòng đang kiểm")
@@ -49,6 +53,9 @@ def main():
                     missed_keys.add(key)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
+    if not audit:
+        print("Cảnh báo: nhật ký không có dòng nào nên hai bảng dưới rỗng. Đây chưa phải kết quả "
+              "kiểm — đừng dùng nó để báo đủ hồ sơ.", file=sys.stderr)
     report = {
         "loi_tac_gia": [{"tac_gia": k, "ma_loi": code, "so_loi": count}
                        for (k, code), count in sorted(by_author.items())],

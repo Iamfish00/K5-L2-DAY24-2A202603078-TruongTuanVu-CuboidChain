@@ -64,6 +64,9 @@ def ratio(a, b):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("checks", type=Path, help="checks.py của nhóm")
     parser.add_argument("audit", type=Path, help="audit_log_r1.csv hoặc audit_log_r2.csv")

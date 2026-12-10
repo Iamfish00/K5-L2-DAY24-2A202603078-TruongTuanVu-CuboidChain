@@ -15,6 +15,9 @@ import sys
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("frames", type=Path, help="Một mã sSSfII trên mỗi dòng, theo thứ tự coach cấp")
     parser.add_argument("members", nargs="+", help="Bí danh thành viên, cùng thứ tự ở cả hai vòng")

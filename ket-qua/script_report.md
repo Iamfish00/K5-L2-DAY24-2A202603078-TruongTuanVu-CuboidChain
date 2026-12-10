@@ -2,7 +2,13 @@
 
 Nhóm dùng 10 luật để tìm những hộp cần xem lại. Tùng phụ trách phần script và tổng hợp kết quả.
 Hiện mới có nhãn gợi ý r0, nên phần precision, recall và ví dụ kiểm thực tế còn để trống.
-Số hộp ban đầu theo CSV r0: L1=64, L2=96, L3=57, L4=61, L5=76; tổng 354. Các số cờ trong ghi chép cũ sẽ được chạy lại trước khi đưa vào báo cáo.
+Số hộp ban đầu theo CSV r0: L1=64, L2=96, L3=57, L4=61, L5=76; tổng 354.
+**Đã chạy lại 10 luật trên LiDAR thật** (`python scripts/r0_stats.py --data-vf "DUONG_DAN_DATA_VF"`, ngày 10/12):
+**347 cờ / 354 hộp** = 0,98 cờ/hộp — E7 171 (L1 34, L2 42, L3 25, L4 32, L5 38) · E2 127 (17, 26, 21, 20, 43) ·
+E1 26 (5, 7, 4, 4, 6) · E8 20 (5, 5, 0, 6, 4) · E6 2 · E4 1 (Car `s05f36 #p6` l≥5,6 m) · E3 0 · E9 0;
+73 hộp có ≥ 2 cờ (L1 9, L2 20, L3 10, L4 9, L5 25); năm vị trí nhiều cờ nhất `s02f18` 22, `s03f08` 21,
+`s02f09` 20, `s05f32` 19, `s02f06` 19. Lô r0 không có Truck/Bus (Car 299, Cyclist 53, Pedestrian 2) và
+`occluded=1` trên 0/354 hộp. Đây là số của **bản gợi ý**, không phải recall/precision của vòng kiểm.
 
 ## Luật và ngưỡng của bản hiện tại
 

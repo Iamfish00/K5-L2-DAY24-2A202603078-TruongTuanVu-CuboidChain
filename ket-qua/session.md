@@ -1,4 +1,4 @@
-# Session · Day 24 · Nhóm 2A202603078-TruongTuanVu
+﻿# Session · Day 24 · Nhóm 2A202603078-TruongTuanVu
 
 Nhóm có 5 người, mỗi người nhận 6 frame và lần lượt làm tác giả, K1, K2. Huy theo dõi lịch và tổng hợp thông tin phiên.
 Hiện hồ sơ có lịch hai vòng và nhãn gợi ý r0. Task ID, môi trường từng máy và các mốc bàn giao sẽ được ghi khi nhóm kiểm tra trên CVAT.
@@ -88,4 +88,23 @@ Xuất từng phần ngay sau lượt kiểm bằng export_snapshot.py. Không g
 Tùng hoàn thiện script_report.md;
 Hiện tổng hợp member_report_v0/v1.md; Vũ hoàn thiện đề xuất và guideline; Phát điền QC/gold.
 Chỉ commit số liệu nhãn và hồ sơ được phép; không commit dữ liệu VF, mật khẩu, ảnh camera/CVAT/BEV, gold thô.
-Huy chạy labkit ở ba checkpoint rồi kiểm bằng mắt các ô còn trống trước khi nộp LMS.
+
+## Công cụ của nhóm và cổng kiểm trước khi báo "xong"
+
+Labkit **chỉ soát hình thức**: tên tệp, cột CSV, frame theo phần việc, đổi K1/K2. Một bộ hồ sơ toàn
+tiêu đề trống vẫn được labkit báo "Đủ cấu trúc hồ sơ". Vì vậy trước mỗi mốc, Huy chạy thêm:
+
+| Lệnh | Dùng để | Kết quả |
+| --- | --- | --- |
+| `python scripts/snapshot_all.py --find-tasks --host "DIA_CHI_CVAT" --user "TEN"` | xác định task nào thuộc phần việc nào **theo tập frame**, không đoán theo tên | bảng so khớp + `local/task_ids.csv` (copy vào cột Task ID của các bảng trên) |
+| `python scripts/snapshot_all.py --round 1 --stage K1 --tasks-file local/task_ids.csv` | xuất cả 5 phần việc của một lượt, đúng tên tệp hồ sơ, một lần nhập mật khẩu | bảng + cảnh báo frame ngoài lịch |
+| `python scripts/snapshot_all.py --list` | còn thiếu tệp nào trong bộ 35 | danh sách thiếu |
+| `python scripts/day24_setup.py --data-vf "DUONG_DAN_DATA_VF" --frames-file local/Ketqua/frames.txt --prelabel local/Ketqua/pp_all.json` | tạo/nạp task + `r0_L<n>.csv` cho cả nhóm | bảng task ID, ghi `local/task_ids.csv` |
+| `python scripts/r0_stats.py --data-vf "DUONG_DAN_DATA_VF"` | đo lại toàn bộ số trên snapshot (lớp, khoảng cách, kích thước, hop trùng, cờ 10 luật) | `ket-qua/SO-LIEU-R0.md`, `ket-qua/flags_r0.csv` |
+| `python scripts/hoso_check.py --checkpoint round-1|qc|submit` | **đếm nội dung**: bảng 0 dòng, ô chờ, `box_id` không có trong snapshot lượt đó, mẫu < 60, K1/K2 chưa đổi | `DA CO / TRONG / THIEU / LECH`, exit code 1 khi chưa đủ |
+| `python -m unittest discover -s tests` | 30 kiểm tra tự động (không cần CVAT/Data-VF) | OK/FAILED |
+
+Trạng thái ngày 10/12 theo `hoso_check --checkpoint submit`: **10/60 hạng mục `DA CO`**, còn
+38 `THIEU` (20 snapshot lượt kiểm, `script_eval_r*.json`, `flags_eval_r*.csv`, `audit_report_r*.json`,
+`present.pdf`) và 12 `TRONG` (hai nhật ký audit, `cr_form.csv`, hai CSV QC, các bảng trong bốn báo cáo).
+Những mục này chỉ điền được bằng dây chuyền kiểm trên CVAT và số coach công bố — **không được báo hoàn thành**.
