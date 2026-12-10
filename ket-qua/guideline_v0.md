@@ -32,7 +32,7 @@ Phạm vi: tâm hộp ≤ 50 m ngang, theo Day 13–14. Trục x sang trái, y r
 
 ## Nền pre-label
 
-Xem SO-LIEU-R0.md: 354 hộp / 30 frame có hộp đã được đếm từ CSV, không phải lỗi của người gán.
+CSV r0 có 354 hộp trên 30 frame, không phải kết quả kiểm của người gán.
 Số cờ cần Tùng chạy lại cùng LiDAR; không suy hạn ngạch lô cuối từ thành phần r0.
 
 ## Cách áp ở từng lượt

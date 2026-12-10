@@ -14,7 +14,7 @@ Dùng bí danh hoặc mã vai. Điền lịch theo từng vòng. T là tác gi�
 | L5 · Huy | s02f18 s01f30 s03f34 s02f09 s01f19 s04f44 | Huy | Vũ | Hiện | Hiện | Vũ |
 
 Số hộp r0 đã đếm từ CSV: L1=64, L2=96, L3=57, L4=61, L5=76; tổng 354.
-Xem [ket-qua/SO-LIEU-R0.md](ket-qua/SO-LIEU-R0.md). Chưa có kết quả chất lượng hai vòng; Tùng bổ sung phép đo cờ thực tế.
+ Chưa có kết quả chất lượng hai vòng; Tùng bổ sung phép đo cờ thực tế.
 
 Thứ tự thành viên 1→5 lấy theo chủ fork (Vũ) rồi đến danh sách lớp; đổi thứ tự thì chạy lại `session.py` và cập nhật bảng này.
 Lịch trên sinh ra từ `python scripts/session.py local/frames.txt Vu Hien Tung Phat Huy --out ket-qua/schedule.csv`
@@ -41,7 +41,7 @@ Vòng 2 giữ nguyên tác giả và sáu frame, chỉ đổi chỗ K1/K2, nên 
 
 Task mở trên máy của chính tác giả; K1 và K2 sang máy đó kiểm, không chuyển task.
 Task `DAY24-TTV-L1…L5` = `#20…#24` tạo sáng 10/12 mang frame `s05f00…s05f58` (lấy từ `Data/` chỉ có
-sequence_05) → **không khớp lịch hiện tại; chưa sửa/xoá trước khi đối chiếu và sao lưu**; lấy ID đúng bằng `python scripts/snapshot_all.py --find-tasks`.
+sequence_05) → **không khớp lịch hiện tại; chưa sửa/xoá trước khi đối chiếu và sao lưu**; Huy đối chiếu đủ sáu frame trong CVAT rồi ghi ID đúng.
 
 Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở vòng 2. Đưa phần tự đánh giá và số liệu vào báo cáo riêng của nhóm.
 
@@ -54,4 +54,4 @@ Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở v
 | Huy | Xác nhận frame/seed/task ID, điều phối và soát hồ sơ nộp | Chờ đối chiếu task CVAT với schedule.csv |
 
 Mỗi người cập nhật việc mình đã làm sau từng chặng. Ngoài phần phụ trách chung, cả năm đều làm tác giả, K1 và K2 theo lịch.
-Xem `ket-qua/CONG-VIEC-CON-LAI.md` để biết tệp, người phụ trách và điều kiện hoàn thành.
+Phân công hồ sơ: Vũ giữ guideline, Hiện tổng hợp audit, Tùng phụ trách script, Phát nghiệm thu, Huy điều phối.

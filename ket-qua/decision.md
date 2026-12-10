@@ -15,7 +15,7 @@ Nhóm dùng bộ `r2_L*_K2.csv` đã khóa. Huy ghi mốc commit, Vũ xác nhậ
 
 ## Cơ sở chọn mẫu trước khi kiểm
 
-Thống kê r0 đã kiểm đếm trong SO-LIEU-R0.md chỉ dùng tham khảo. Phát xác định lại lớp và
+Thống kê r0 (354 hộp trên 30 frame) chỉ dùng tham khảo. Phát xác định lại lớp và
 khoảng cách trên snapshot r2_L*_K2.csv đã khóa; không tự miễn hạn ngạch Truck/Bus từ số r0.
 Danh sách frame khó phải do coach chỉ định/xác nhận, không mặc định frame nhiều cờ là frame khó chính thức.
 

@@ -2,7 +2,7 @@
 
 Nhóm dùng 10 luật để tìm những hộp cần xem lại. Tùng phụ trách phần script và tổng hợp kết quả.
 Hiện mới có nhãn gợi ý r0, nên phần precision, recall và ví dụ kiểm thực tế còn để trống.
-Số hộp ban đầu được thống kê trong [SO-LIEU-R0.md](SO-LIEU-R0.md). Các số cờ trong ghi chép cũ sẽ được chạy lại trước khi đưa vào báo cáo.
+Số hộp ban đầu theo CSV r0: L1=64, L2=96, L3=57, L4=61, L5=76; tổng 354. Các số cờ trong ghi chép cũ sẽ được chạy lại trước khi đưa vào báo cáo.
 
 ## Luật và ngưỡng của bản hiện tại
 

@@ -13,7 +13,7 @@ Hiện hồ sơ có lịch hai vòng và nhãn gợi ý r0. Task ID, môi trư�
 | SEED coach cấp hoặc xác nhận chấp nhận seed tự chọn — Huy điền | |
 | Seed dùng chuẩn bị lịch hiện có | 20261210, tự chọn; chưa xác nhận coach chấp nhận |
 | SHA256 frame theo thứ tự lịch | 863653943fffdb4f7834627e9d23be290950ff230a637df5099434bcd2be8698 |
-| Kết quả kiểm kê CSV r0 | 354 hộp; xem SO-LIEU-R0.md; không phải kết quả kiểm CVAT |
+| Kết quả kiểm kê CSV r0 | 354 hộp; không phải kết quả kiểm CVAT |
 | Cấu hình PointPillars dùng chung, hash và nguồn — Huy xác nhận | |
 | Guideline v0, ngày nhóm chốt — Vũ điền | |
 | Cấu hình đánh giá cố định và hash checks.py — Tùng điền | |
@@ -33,13 +33,9 @@ Không suy ID task theo tên hoặc mặc định dùng #20–#24 của danh sá
 | L5 | Huy | s02f18 s01f30 s03f34 s02f09 s01f19 s04f44 | | | | |
 
 Mở đúng 6 frame, kiểm camera và pre-label trong task. K1/K2 kiểm trên máy tác giả theo RULES.md.
-Chạy trên server chứa task cần kiểm, thay host và user thực tế:
+Huy mở từng task trong CVAT, đối chiếu đủ sáu mã frame với schedule.csv và ghi ID từ URL
+vào TEAM.md ở cả hai vị trí.
 
-```powershell
-python scripts/snapshot_all.py --find-tasks --host "DIA_CHI_CVAT" --user "TEN_DANG_NHAP"
-```
-
-Lệnh ghi local/task_ids.csv. Huy đối chiếu tập frame và cập nhật TEAM.md ở cả hai vị trí.
 Nếu có nhiều task khớp cùng phần, tác giả chọn đúng task đang làm; không tự xoá task còn nhãn cần giữ.
 Mật khẩu nhập ở prompt, không ghi vào hồ sơ hoặc lệnh chia sẻ.
 
@@ -71,7 +67,7 @@ Xuất riêng ngay sau mỗi lượt; thay ID, host, user và tên lượt cho �
 python scripts/export_snapshot.py --host "DIA_CHI_CVAT" --user "TEN_DANG_NHAP" --task ID_THAT --out ket-qua/snapshots/r1_L3_T.csv
 ```
 
-Chỉ dùng snapshot_all.py khi cả năm phần việc còn ở cùng mốc cần xuất. Không ghi đè snapshot đã khóa.
+Xuất từng phần ngay sau lượt kiểm bằng export_snapshot.py. Không ghi đè snapshot đã khóa.
 Định dạng hồ sơ là CSV 11 cột từ script; export giao diện CVAT chỉ dùng làm bản lưu riêng ở local/.
 
 ## Mốc thực tế — Huy điền, người phụ trách xác nhận
@@ -89,7 +85,7 @@ Chỉ dùng snapshot_all.py khi cả năm phần việc còn ở cùng mốc c�
 
 ## Tệp đầu ra và người điền
 
-Xem CONG-VIEC-CON-LAI.md và HUONG-DAN-DIEN-HO-SO.md. Tùng hoàn thiện script_report.md;
+Tùng hoàn thiện script_report.md;
 Hiện tổng hợp member_report_v0/v1.md; Vũ hoàn thiện đề xuất và guideline; Phát điền QC/gold.
 Chỉ commit số liệu nhãn và hồ sơ được phép; không commit dữ liệu VF, mật khẩu, ảnh camera/CVAT/BEV, gold thô.
 Huy chạy labkit ở ba checkpoint rồi kiểm bằng mắt các ô còn trống trước khi nộp LMS.

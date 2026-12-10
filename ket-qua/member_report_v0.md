@@ -1,7 +1,7 @@
 # Báo cáo điểm yếu v0 · Day 24
 
 Báo cáo này dùng nhật ký vòng 1 để tìm lỗi thường gặp và chọn cách sửa cho vòng 2. Hiện tổng hợp nhật ký, Tùng chạy script, mỗi người xem lại phần của mình.
-Các bảng kết quả sẽ được điền sau lượt K2. Số hộp r0 ở [SO-LIEU-R0.md](SO-LIEU-R0.md) chỉ là mốc ban đầu.
+Các bảng kết quả sẽ được điền sau lượt K2. 354 hộp r0 chỉ là mốc ban đầu.
 
 ## Nguồn và cách đếm
 
@@ -57,5 +57,5 @@ Nếu không có hộp, chỉ số để null và giải thích, không tự gá
 
 ## Những quy tắc cần xem lại
 
-Ba dự thảo có sẵn tại DE-XUAT-QUY-TAC-NHAP.md. Chỉ chuyển vào cr_form.csv khi đã có
+Vũ soạn ít nhất ba đề xuất trong cr_form.csv, kèm
 bằng chứng, frame/ID và nội dung thực sự muốn gửi. Người duyệt và trạng thái theo quyết định thực tế.
