@@ -29,13 +29,29 @@ Lịch đã sinh: [schedule.csv](schedule.csv) (vòng 1) · [schedule_r2.csv](sc
 
 ## Việc còn lại trên CVAT — một lệnh
 
-Task hiện có chưa khớp bộ frame trên (hôm nay `day24_setup.py` tạo nhầm `#20–#24` từ `Data/` chỉ có sequence_05). Chạy lại với Data-VF đầy đủ để có 5 task đúng frame, đã nạp sẵn 354 hộp pre-label (không phải vẽ tay):
+Task hiện có chưa khớp bộ frame trên: `DAY24-TTV-L1…L5` = **`#20 #21 #22 #23 #24`** tạo sáng 10/12 bằng
+`Data/` (chỉ sequence_05, frame `s05f00…s05f58`) → **sai frame, xoá trong CVAT**; cộng với `DAY24-L1…L5`
+của hôm qua (nằm trong `local/Ketqua/`, chưa chắc đã nạp nhãn). Lấy ID đúng bằng cách cho script **đối
+chiếu tập frame**, không đoán theo tên:
 
 ```bat
 python scripts/day24_setup.py --data-vf D:/download/Data-VF/Data-VF --frames-file local/Ketqua/frames.txt --prelabel local/Ketqua/pp_all.json --user TEN_TAI_KHOAN_CVAT
 ```
 
-Script hỏi mật khẩu (prompt, không ghi đĩa), tạo `DAY24-TTV-L1…L5`, nạp cuboid ở chế độ **Shape**, xuất `ket-qua/snapshots/r0_L<n>.csv` (đã có rồi thì giữ nguyên). Sau đó vào `http://localhost:8080` **xoá task trùng/sai frame**: `DAY24-TTV-L1…L5` bản `#20–#24`, và `DAY24-L1…L5` của hôm qua nếu không dùng. Ghi task ID thật vào bảng ở trên.
+Lệnh hỏi mật khẩu (prompt, không ghi đĩa), tạo `DAY24-TTV-L1…L5` **đúng 6 frame của từng phần việc**,
+nạp 354 hộp pre-label ở chế độ **Shape**, xuất `ket-qua/snapshots/r0_L<n>.csv` (đã có thì giữ nguyên),
+in bảng `#<id>` và **ghi `local/task_ids.csv`** (lat, task_id, task_name, frames) → không cần chép tay.
+Sau đó vào `http://localhost:8080` xoá `#20–#24` cũ và task trùng, rồi điền task ID từ
+`local/task_ids.csv` vào bảng ở trên.
+
+Nếu đã có task rồi mà chưa biết ID, hoặc đổi máy/sau khi tạo lại:
+
+```bat
+python scripts/snapshot_all.py --find-tasks
+```
+
+Lệnh này đọc mọi task có chữ `DAY24`, so **tập frame** với `schedule.csv`, chỉ gán khi trùng khít 6 mã,
+in bảng nhận xét (task nào "KHÔNG khớp phần việc nào" chính là task cần xoá) và ghi lại `local/task_ids.csv`.
 
 Mở task kiểm: đủ 6 frame, có ảnh camera (bắt buộc để nghiệm thu hướng đầu xe), có hộp pre-label.
 
@@ -52,14 +68,17 @@ Tất cả snapshot nằm trong **`ket-qua/snapshots/`**, tên tệp cố địn
 Xuất cả 5 phần việc của một lượt bằng một lệnh (một lần nhập mật khẩu, tự đặt tên tệp, tự cảnh báo frame ngoài lịch):
 
 ```bat
-python scripts/snapshot_all.py --stage R0  --tasks 20,21,22,23,24
-python scripts/snapshot_all.py --round 1 --stage T   --tasks 20,21,22,23,24
-python scripts/snapshot_all.py --round 1 --stage K1  --tasks 20,21,22,23,24
-python scripts/snapshot_all.py --round 1 --stage K2  --tasks 20,21,22,23,24
+python scripts/snapshot_all.py --round 1 --stage T   --tasks-file local/task_ids.csv
+python scripts/snapshot_all.py --round 1 --stage K1  --tasks-file local/task_ids.csv
+python scripts/snapshot_all.py --round 1 --stage K2  --tasks-file local/task_ids.csv
+python scripts/snapshot_all.py --round 2 --stage T   --tasks-file local/task_ids.csv
+python scripts/snapshot_all.py --round 2 --stage K2  --tasks-file local/task_ids.csv
 python scripts/snapshot_all.py --list
 ```
 
-`--tasks` là task ID theo đúng thứ tự L1…L5. `--list` kiểm còn thiếu tệp nào trong bộ 35.
+Thay `--tasks-file local/task_ids.csv` bằng `--tasks 20,21,22,23,24` nếu bạn biết ID theo đúng thứ tự
+L1…L5. Một lần chạy = một lượt của **cả 5 phần việc**, tự kiểm tra khung trong snapshot có nằm trong
+lịch không, in bảng kết quả và không ghi đè tệp đã có (muốn ghi đè thì thêm `--overwrite`).
 
 > [!WARNING]
 > **Không dùng nút Actions ▸ Dump/Export annotation của CVAT** cho hồ sơ. Định dạng UI export là
@@ -117,7 +136,7 @@ biểu đồ, sơ đồ.
 | TEAM.md, guideline v0/v1, `checks.py` (10 luật) | đã soạn; `R_CENTER` đã hiệu chuẩn bằng số thật, self-test hợp thành ALL OK |
 | `schedule.csv`, `schedule_r2.csv`, `r0_L1…L5.csv` | **đã có**, sinh từ `local/Ketqua/frames.txt` + `pp_all.json` (SHA256 `863653943fff…`) |
 | `script_report.md`, `member_report_v0.md` | đã điền số đo thật trên r0 (347 cờ / 354 hộp, 73 hộp ≥ 2 cờ); cột vòng 1/vòng 2 còn trống |
-| Task CVAT đúng bộ frame | chờ chạy một lệnh ở mục trên + nhập mật khẩu |
+| Task CVAT (`#20–#24`) | **sai frame** (tạo từ `Data/`, chỉ sequence_05). Việc kế: chạy `day24_setup.py` bỏ `--r0-only` để tạo `DAY24-TTV-L1…L5` đúng frame + nạp pre-label, script tự ghi `local/task_ids.csv`; rồi `--find-tasks` kiểm tra và điền ID vào bảng |
 | `audit_log_r1/r2.csv`, `qc5*.csv`, `decision.md`, `flags_eval_r1.csv`, `cr_form.csv` | tiêu đề đúng chuẩn, chờ dây chuyền kiểm điền |
 | `member_report_v1.md`, `gold_report.md`, `present.pdf` | chờ số buổi lab |
 | `local/selftest_*.py` (không commit) | harness tự kiểm: `checks.py` trên point cloud hợp thành, `day24_setup.py`/`snapshot_all.py` với CVAT giả lập, `qc_sample.py` theo hạn ngạch, `labkit` trên bộ hồ sơ mẫu |

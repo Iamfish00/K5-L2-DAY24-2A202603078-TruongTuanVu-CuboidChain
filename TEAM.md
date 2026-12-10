@@ -40,6 +40,8 @@ Vòng 2 giữ nguyên tác giả và sáu frame, chỉ đổi chỗ K1/K2, nên 
 | Huy | 2A202603162 | Đặng Minh Huy | L5 | `<task ID>` |
 
 Task mở trên máy của chính tác giả; K1 và K2 sang máy đó kiểm, không chuyển task.
+Task `DAY24-TTV-L1…L5` = `#20…#24` tạo sáng 10/12 mang frame `s05f00…s05f58` (lấy từ `Data/` chỉ có
+sequence_05) → **sai với lịch trên, xoá trong CVAT**; lấy ID đúng bằng `python scripts/snapshot_all.py --find-tasks`.
 
 Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở vòng 2. Đưa phần tự đánh giá và số liệu vào báo cáo riêng của nhóm.
 

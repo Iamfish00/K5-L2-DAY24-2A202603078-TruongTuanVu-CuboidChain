@@ -430,6 +430,7 @@ def main(argv=None) -> int:
         raise cvat_stop(exc) from None
     print("\n| Phần | Người | Task | Frame | Pre-label | Kết quả |")
     print("| --- | --- | --- | --- | --- | --- |")
+    recorded = []
     try:
         for item in plan:
             try:
@@ -443,8 +444,17 @@ def main(argv=None) -> int:
                     else "r0 đã có từ trước, giữ nguyên" if count == -1 else "task chưa có hộp, bỏ r0")
             print(f"| {item['lat']} | {item['member']} | #{task.id} {item['task']} | {' '.join(item['frames'])} | "
                   f"{item['pre']} | {status}; {note}; {snap} |", flush=True)
+            recorded.append((item["lat"], task.id, item["task"], " ".join(item["frames"])))
     finally:
         client.close()
+    ids_path = ROOT / "local" / "task_ids.csv"
+    ids_path.parent.mkdir(parents=True, exist_ok=True)
+    with ids_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(("lat", "task_id", "task_name", "frames"))
+        writer.writerows(recorded)
+    print(f"\nĐã ghi task ID vào {ids_path} — dùng: "
+          f"python scripts/snapshot_all.py --round 1 --stage T --tasks-file {ids_path.relative_to(ROOT)}")
     print(f"\nMở {args.host} kiểm tra {len(plan)} task, rồi chạy: python -m labkit --checkpoint round-1")
     return 0
 
