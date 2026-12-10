@@ -1,7 +1,8 @@
 # Guideline v1 · Nhóm `2A202603078-TruongTuanVu`
 
-> Bản này do guideline owner cập nhật ở phút 145–150, sau khi coach duyệt đề xuất đổi quy tắc.
-> Chưa có đề xuất nào được áp dụng — mọi ô `—` phải được điền hoặc xoá trước khi nộp.
+> Bản cập nhật sau vòng 1. Vũ ghi những thay đổi được duyệt, Tùng sửa luật tương ứng và Phát cập nhật cách kiểm QC.
+
+> Hiện chưa có đề xuất được duyệt. Nhóm tiếp tục dùng v0 cho đến khi chốt thay đổi.
 
 ## Base
 
@@ -19,12 +20,19 @@ Quy tắc đang áp dụng cho vòng 1: `R-TTV-01` → `R-TTV-09`.
 - [ ] Đơn A: phạm vi còn 30 m, sai số siết ±5% cho Car/Truck/Bus và ±10% cho Pedestrian/Cyclist.
 - [ ] Đơn B: Cyclist tách thành hộp người + hộp xe.
 
-Nếu chọn **Đơn A**: sửa `R-TTV-02` thành "lệch ≤ 5% (Car/Truck/Bus) / ≤ 10% (Pedestrian/Cyclist) so với vật,
-và chỉ nhận mẫu ≤ 30 m"; đổi `rule_size` sang dùng `SIZES` không cộng dung sai ±15% và thêm bộ lọc khoảng cách
-trong `load_snapshot` (50 → 30). Ghi rõ số hộp bị loại vì ra ngoài phạm vi.
+Nếu coach chọn **Đơn A**: Vũ ghi rõ phạm vi 30 m và sai số so với vật thật
+≤5% cho Car/Truck/Bus, ≤10% cho Pedestrian/Cyclist. Tùng cập nhật cổng QC và Phát cập nhật
+kế hoạch lấy mẫu theo phạm vi đã duyệt. **Khoảng kích thước điển hình theo lớp không phải
+kích thước thật của từng vật**: bỏ dung sai ±15% trong SIZES không chứng minh đạt ±5%/±10%.
+Tiêu chí sai số này phải được kiểm bằng bằng chứng hình học; script chỉ hỗ trợ gắn cờ.
+Giữ cấu hình đánh giá cố định riêng để so cải thiện hai vòng.
 
-Nếu chọn **Đơn B**: sửa `R-TTV-04`/`R-TTV-09` để cho phép hai hộp cùng lớp trong cùng một cụm Cyclist,
-`rule_dup` phải bỏ qua cặp (người, xe) khi tâm cách nhau ≤ 1,2 m; số hộp Cyclist trong mẫu QC5 tăng gấp đôi.
+Nếu coach chọn **Đơn B**: Vũ chốt cách biểu diễn và lớp của hộp người/hộp xe với coach,
+kiểm CVAT hỗ trợ trước khi áp dụng. Tùng cập nhật bộ nạp, luật trùng hộp và đánh giá tương ứng;
+Phát xây lại khung mẫu từ snapshot cuối. Không mặc định hai hộp cùng lớp, không miễn kiểm trùng
+chỉ theo khoảng cách 1,2 m, không mặc định mẫu Cyclist phải tăng gấp đôi.
+
+Chưa có đơn và phê duyệt thực tế thì giữ guideline v0; không tự áp dụng A hoặc B.
 
 ## Mã lỗi
 

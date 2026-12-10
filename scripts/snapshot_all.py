@@ -209,8 +209,10 @@ def main(argv=None) -> int:
             continue
         if out.exists():
             if not args.overwrite:
+                extra = sorted(frames_in(out) - allowed[part])
                 table.append((part, task, out.name,
-                              "đã có tệp, giữ nguyên — thêm --overwrite để xuất lại", True))
+                              f"NGOAI LICH: {extra}" if extra else
+                              "đã có tệp, giữ nguyên — thêm --overwrite để xuất lại", not extra))
                 continue
             out.unlink()
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
@@ -221,6 +223,7 @@ def main(argv=None) -> int:
         if ok:
             frames = frames_in(out)
             extra = sorted(frames - allowed[part])
+            ok = not extra
             note += f" · {len(frames)} frame" + (f" · NGOAI LICH: {extra}" if extra else "")
         table.append((part, task, out.name, note, ok))
 

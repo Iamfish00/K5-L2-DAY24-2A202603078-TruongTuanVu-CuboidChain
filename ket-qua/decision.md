@@ -1,7 +1,7 @@
 # Memo nghiệm thu QC 5 · Lô Day 24 · Nhóm `2A202603078-TruongTuanVu`
 
-> Bản điền tại chỗ ở phút 190–200. Không nộp khi còn ô `—`.
-> Số phải lấy từ đúng bộ `ket-qua/snapshots/r2_L*_K2.csv` đã khóa, không dùng bản khác.
+Phát tổng hợp kết quả kiểm mẫu và quét frame để quyết định lô có thể bàn giao hay cần sửa tiếp.
+Nhóm dùng bộ `r2_L*_K2.csv` đã khóa. Huy ghi mốc commit, Vũ xác nhận phiên bản guideline. Các ô kết quả sẽ được điền sau khi kiểm.
 
 ## Khóa lô
 
@@ -9,16 +9,23 @@
 | --- | --- |
 | Mốc commit v1 | `<git rev-parse --short HEAD>` — chốt ngay sau khi xong `r2_L*_K2.csv` |
 | Snapshot dùng cho QC | `r2_L1_K2.csv … r2_L5_K2.csv` (bản nhãn v1) |
-| Guideline áp dụng | `guideline_v1.md` (đề xuất `da_duyet`: ĐX-01, ĐX-02, ĐX-03 — chờ coach duyệt) |
+| Guideline áp dụng | `guideline_v1.md` (chưa có đề xuất được ghi nhận duyệt trong cr_form.csv; Vũ cập nhật theo quyết định thực tế) |
 | SEED / seed bốc mẫu | `20261210` (tự chọn, chưa phải SEED coach công bố) |
 | Khung khóa lô | `python scripts/qc_sample.py --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --round 2 --seed 20261210 --hard-frames local/hard.txt --out ket-qua/qc5.csv` |
 
-## Số thật đã có từ pre-label (dùng để chọn khung mẫu, không thay phiếu QC)
+## Cơ sở chọn mẫu trước khi kiểm
 
-354 hộp / 30 frame: Car 299, Cyclist 53, Pedestrian 2 — **không có Truck/Bus**, nên dòng hạn ngạch
-Truck/Bus bên dưới ghi "không áp dụng". Phân bố khoảng cách: 231 hộp ≤ 30 m, 123 hộp 30–50 m.
-Five frame nhiễu nhất (đề xuất làm frame khó): `s05f32 s03f08 s02f19 s01f53 s02f18`.
-Lệnh ghi danh sách: `"s05f32","s03f08","s02f19","s01f53","s02f18" | Set-Content local/hard.txt`
+Thống kê r0 đã kiểm đếm trong SO-LIEU-R0.md chỉ dùng tham khảo. Phát xác định lại lớp và
+khoảng cách trên snapshot r2_L*_K2.csv đã khóa; không tự miễn hạn ngạch Truck/Bus từ số r0.
+Danh sách frame khó phải do coach chỉ định/xác nhận, không mặc định frame nhiều cờ là frame khó chính thức.
+
+| Đầu vào — người bổ sung | Giá trị thực tế |
+| --- | --- |
+| Phạm vi theo guideline v1 — Vũ | |
+| Seed bốc mẫu đã chốt — Phát | |
+| Frame khó coach xác nhận — Phát | |
+| Danh sách frame quét E5, ít nhất 1/phần — Phát | |
+| Thành phần lớp và khoảng cách ở lô cuối — Tùng + Phát | |
 
 ## Mẫu cuboid (`qc5.csv`)
 
@@ -28,7 +35,7 @@ Lệnh ghi danh sách: `"s05f32","s03f08","s02f19","s01f53","s02f18" | Set-Conte
 | Mỗi phần việc | ≥ 10 | L1 — · L2 — · L3 — · L4 — · L5 — |
 | Frame khó coach chỉ định | ≥ 6 | — |
 | Truck hoặc Bus | ≥ 1 nếu lô có | — |
-| Dải 30–50 m | lấy hết nếu có | — |
+| Dải trên 30–50 m | có đại diện trong mẫu nếu lô có | — |
 
 ## Kết quả đếm
 
@@ -60,3 +67,5 @@ Người ký: Phát (QA lead) · Ngày: —
 - Nếu Rework: danh sách phần việc/frame phải sửa lại và lịch kiểm vòng 3.
 - Nếu Hold: ca còn thiếu bằng chứng và người phân xử.
 - Bài học cho vòng sau (1 câu có số): —
+
+Phát chịu trách nhiệm điền số QC, phạm vi áp dụng và người ký sau khi kiểm thực tế; Huy ghi mốc khóa lô. Nếu guideline v1 thay phạm vi, phải sửa kế hoạch và công cụ lấy mẫu cho khớp trước khi chạy.

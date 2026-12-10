@@ -4,10 +4,10 @@ Nguồn: `scripts/checks_starter.py` (3 luật mẫu) + 7 luật nhóm viết th
 Mỗi luật `rule_*` trả về danh sách mã lỗi theo `ket-qua/guideline_v0.md`.
 Ngưỡng dưới đây khớp Rule ID R-TTV-01…R-TTV-09; đổi ngưỡng thì sửa guideline trước.
 
-Chạy (Data-VF trên máy này là thư mục `Data/`):
+Chạy với thư mục Data-VF đầy đủ các sequence trong schedule.csv (đổi đường dẫn theo máy):
 
-    python ket-qua/checks.py ket-qua/snapshots/r1_L1_T.csv --data-vf Data --out local/flags.csv
-    python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf Data --round 1 --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json
+    python ket-qua/checks.py ket-qua/snapshots/r1_L1_T.csv --data-vf "DUONG_DAN_DATA_VF" --out local/flags.csv
+    python scripts/script_eval.py ket-qua/checks.py ket-qua/audit_log_r1.csv --snapshots ket-qua/snapshots --schedule ket-qua/schedule.csv --data-vf "DUONG_DAN_DATA_VF" --round 1 --flags-out ket-qua/flags_eval_r1.csv --out ket-qua/script_eval_r1.json
 
 Cờ là lý do kiểm lại bằng camera và 4 view, không phải phán quyết tự động.
 """

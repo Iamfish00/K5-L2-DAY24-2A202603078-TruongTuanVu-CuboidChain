@@ -206,7 +206,7 @@ def connect(host: str, user: str | None):
     return make_client(host, credentials=(user, secret))
 
 
-def ensure_task(client, name: str, bundle: Path, segment: int, replace: bool):
+def ensure_task(client, name: str, bundle: Path, segment: int, replace: bool, want: list[str]):
     from cvat_sdk.core.proxies.tasks import ResourceType
 
     for task in list(client.tasks.list()):
@@ -214,6 +214,8 @@ def ensure_task(client, name: str, bundle: Path, segment: int, replace: bool):
             if replace:
                 task.delete()
                 break
+            task = client.tasks.retrieve(task.id)
+            validate_task_frames(task, want)
             return task, "đã có"
     spec = {"name": name, "segment_size": segment,
             "labels": [{"name": c, "type": "cuboid", "color": COLORS[c]} for c in CLASSES]}
@@ -227,11 +229,21 @@ def task_frames(task) -> list[str]:
     return [Path(f.name).stem.removesuffix("_pcd") for f in task.get_meta().frames]
 
 
+def validate_task_frames(task, want):
+    actual = task_frames(task)
+    if sorted(actual) != sorted(want):
+        raise SystemExit(f"Task {task.name} có frame {sorted(actual)} lệch với phần việc {sorted(want)}. "
+                         "Giữ nguyên task; kiểm tra ID và sao lưu nhãn trước khi quyết định tạo lại.")
+
+
 def push_shapes(task, want: list[str], boxes: dict[str, list[dict]]):
     from cvat_sdk import models
 
+    validate_task_frames(task, want)
     ann = task.get_annotations()
-    if ann.shapes or ann.tracks:
+    if ann.tracks or ann.tags:
+        raise SystemExit(f"Task {task.name}: Day 24 chỉ dùng cuboid Shape, không dùng Track/Tag.")
+    if ann.shapes:
         return "task đã có nhãn -> bỏ nạp, giữ nguyên"
     labels = {label.name: label.id for label in task.get_labels()}
     position = {name: i for i, name in enumerate(task_frames(task))}
@@ -434,7 +446,7 @@ def main(argv=None) -> int:
     try:
         for item in plan:
             try:
-                task, status = ensure_task(client, item["task"], item["bundle"], args.per, args.replace)
+                task, status = ensure_task(client, item["task"], item["bundle"], args.per, args.replace, item["frames"])
                 note = (push_shapes(task, item["frames"], item["boxes"]) if item["boxes"]
                         else "task rỗng, chưa có pre-label")
                 count = export_r0(task, args.snapshots / f"r0_{item['lat']}.csv")
