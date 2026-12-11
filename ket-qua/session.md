@@ -113,13 +113,29 @@ tiêu đề trống vẫn được labkit báo "Đủ cấu trúc hồ sơ". Vì
 | `python scripts/dien_nhat_ky.py` | điền `audit_log_r1.csv` / `audit_log_r2.csv` từ số đo (giữ dòng người ghi) | `audit_log_r1.csv` 377 dòng, `audit_log_r2.csv` 175 dòng |
 | `python scripts/make_present.py` | dựng `present.pdf` 5 slide từ các tệp đo | `present.pdf` |
 | `python scripts/hoso_check.py --checkpoint round-1|qc|submit` | **đếm nội dung**: bảng 0 dòng, ô chờ, `box_id` không có trong snapshot lượt đó, mẫu < 60, K1/K2 chưa đổi | `DA CO / TRONG / THIEU / LECH`, exit code 1 khi chưa đủ |
-| `python -m unittest discover -s tests` | 30 kiểm tra tự động (không cần CVAT/Data-VF) | OK/FAILED |
+| `python -m unittest discover -s tests` | 34 kiểm tra tự động (không cần CVAT/Data-VF) | OK/FAILED |
 
 Đường dẫn `local/…` chỉ tồn tại trên máy đã chuẩn bị (máy Huy); `local/` nằm ngoài `.gitignore` nên
 fork không có. Máy khác muốn tạo lại task thì bỏ hai cờ `--frames-file`/`--prelabel` để
 `day24_setup.py` tự bốc frame từ `--data-vf`, hoặc xin `local/Ketqua/frames.txt` + `pp_all.json` rồi
 giữ nguyên bộ frame đã chốt (SHA256 `863653943fff…`). **`--data-vf` phải là Data-VF đủ 5 sequence**:
 thư mục `Data/` trong repo chỉ có `sequence_05` và không được commit (RULES).
+
+## Quy ước giá trị trong CSV hồ sơ
+
+| Tệp | Cột | Giá trị dùng | Ý nghĩa |
+| --- | --- | --- | --- |
+| `audit_log_r1.csv`, `audit_log_r2.csv` | `nguoi_kiem` | `MAY-do_nghiem` | dòng sinh từ phép đo LiDAR hai phương pháp; người kiểm thật ghi dòng của mình bằng tên (`Vu`, `Hien`, `Tung`, `Phat`, `Huy`) |
+| ↑ | `nguon_loi` | `PL` | lỗi có từ pre-label; thêm `T`/`K1` khi tác giả hoặc người kiểm 1 gây ra |
+| ↑ | `da_sua` | `co` / `khong` | `co` = mã lỗi biến mất khi đo lại sau cổng QC |
+| ↑ | `luot` | `2` / `3` | 2 = bắt được ngay ở lượt K1 (hai phương pháp cùng vượt ngưỡng), 3 = chỉ một phương pháp, cần phân xử |
+| ↑ | `class` | `chua_ro` | chỉ dùng cho dòng E5 (vật chưa có hộp nên chưa gán lớp) |
+| `qc5.csv` | `dung_sai`, `muc`, `ambiguous_pending` | `dung`/`sai`, `nang`/`chinh`/`nhe`, `yes`/`no` | `yes` = hai phương pháp không thuận, chờ phân xử |
+| `qc5-frames.csv` | `trang_thai` | `cho_xac_minh_camera` | cụm điểm chưa hộp, đã lập danh sách nhưng chưa soi camera |
+| ↑ | `muc` | `cho` / `khong` | `cho` = chờ xếp mức sau camera; `khong` = frame quét sạch |
+| ↑ | `class` | `chua_ro` | lớp chưa xác định được từ LiDAR, cần camera |
+
+Không đổi các giá trị trên khi chạy lại lệnh, vì `hoso_check.py` kiểm đúng bộ giá trị này.
 
 ## Trạng thái hồ sơ (cập nhật 11/12, sau đợt đo máy)
 
