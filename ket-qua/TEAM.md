@@ -1,11 +1,15 @@
 # TEAM · Day 24
 
-- Mã nhóm: `2A202603078-TruongTuanVu` (fork `K5-L2-DAY24-2A202603078-TruongTuanVu-CuboidChain`) — điền mã coach cấp ở đầu buổi vào `ket-qua/session.md`
-- Lớp: K5 · Level 2 · Day 24 · Dây chuyền cuboid
+- Mã nhóm: `2A202603078-TruongTuanVu` · fork `Iamfish00/K5-L2-DAY24-2A202603078-TruongTuanVu-CuboidChain` (Public)
+- Lớp: K5 · Level 2 · Day 24 · Dây chuyền cuboid · 5 người × 6 frame = 30 frame
+- Nguồn frame: seed `20261210` (nhóm tự chọn để chuẩn bị trước buổi), SHA256 `863653943fffdb4f7834627e9d23be290950ff230a637df5099434bcd2be8698`
+- Ngày đo số liệu nền: 11/12/2026, bằng `python scripts/do_nghiem.py --data-vf "DUONG_DAN_DATA_VF"` → `ket-qua/do_nghiem_r0.csv`
 
-Dùng bí danh hoặc mã vai. Điền lịch theo từng vòng. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
+Dùng bí danh. T là tác giả, K1 và K2 là hai người kiểm khác nhau.
 
-| Phần việc | Frame (6 mã, seed 20261210) | T | K1 v1 | K2 v1 | K1 v2 | K2 v2 |
+## Lịch chuyền
+
+| Phần việc | Frame (6 mã, seed 20261210) | T | K1 vòng 1 | K2 vòng 1 | K1 vòng 2 | K2 vòng 2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | L1 · Vũ | s01f56 s05f35 s04f45 s05f32 s03f40 s01f35 | Vũ | Hiện | Tùng | Tùng | Hiện |
 | L2 · Hiện | s04f28 s05f36 s02f06 s03f08 s04f10 s05f03 | Hiện | Tùng | Phát | Phát | Tùng |
@@ -13,45 +17,45 @@ Dùng bí danh hoặc mã vai. Điền lịch theo từng vòng. T là tác gi�
 | L4 · Phát | s05f54 s04f42 s04f34 s01f53 s03f45 s03f51 | Phát | Huy | Vũ | Vũ | Huy |
 | L5 · Huy | s02f18 s01f30 s03f34 s02f09 s01f19 s04f44 | Huy | Vũ | Hiện | Hiện | Vũ |
 
-Số hộp r0 đã đếm từ CSV: L1=64, L2=96, L3=57, L4=61, L5=76; tổng 354.
- Chưa có kết quả chất lượng hai vòng; Tùng bổ sung phép đo cờ thực tế.
+Lịch sinh bằng `python scripts/session.py local/Ketqua/frames.txt Vu Hien Tung Phat Huy [--round 2]`
+→ `ket-qua/schedule.csv`, `ket-qua/schedule_r2.csv`. Vòng 2 giữ tác giả + frame, đổi chỗ K1/K2.
 
-Thứ tự thành viên 1→5 lấy theo chủ fork (Vũ) rồi đến danh sách lớp; đổi thứ tự thì chạy lại `session.py` và cập nhật bảng này.
-Lịch trên sinh ra từ `python scripts/session.py local/frames.txt Vu Hien Tung Phat Huy --out ket-qua/schedule.csv`
-và vòng 2 từ `python scripts/session.py local/frames.txt Vu Hien Tung Phat Huy --round 2 --out ket-qua/schedule_r2.csv`.
-Vòng 2 giữ nguyên tác giả và sáu frame, chỉ đổi chỗ K1/K2, nên không ai kiểm phần việc của mình.
+## Thành viên, task và môi trường
 
-| Trách nhiệm | Thành viên |
-| --- | --- |
-| Guideline và mã lỗi (guideline owner) | Trương Tuấn Vũ · 2A202603078 |
-| Gom audit và snapshot (audit lead) | Phạm Trọng Hiện · 2A202603218 |
-| Sprint script (script lead) | Hà Thanh Tùng · 2A202603036 |
-| Nghiệm thu QC 5 (QA lead) | Võ Nguyễn Thành Phát · 2A202603195 |
-| Điều phối lịch chuyền, đồng hồ, checklist nộp | Đặng Minh Huy · 2A202603162 |
+| Bí danh | MSSV | Họ và tên | Vai phụ trách | Phần việc | Task CVAT (máy Vũ, CVAT 2.83.1 · SDK 2.83.0) | Data-VF |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vũ | 2A202603078 | Trương Tuấn Vũ | Guideline + mã lỗi | L1 | `DAY24-TTV-L1` = #20 | `D:/download/Data-VF/Data-VF` |
+| Hiện | 2A202603218 | Phạm Trọng Hiện | Gom audit + snapshot | L2 | `DAY24-TTV-L2` = #21 | như trên |
+| Tùng | 2A202603036 | Hà Thanh Tùng | Sprint script | L3 | `DAY24-TTV-L3` = #22 | như trên |
+| Phát | 2A202603195 | Võ Nguyễn Thành Phát | Nghiệm thu QC 5 | L4 | `DAY24-TTV-L4` = #23 | như trên |
+| Huy | 2A202603162 | Đặng Minh Huy | Điều phối lịch + checklist nộp | L5 | `DAY24-TTV-L5` = #24 | như trên |
 
-## Thành viên
+Task #20–#24 tạo từ `Data/` trong repo (chỉ `sequence_05`) nên **frame chưa khớp** lịch ở trên; Huy chạy
+`python scripts/day24_setup.py --data-vf "DUONG_DAN_DATA_VF" --frames-file local/Ketqua/frames.txt --prelabel local/Ketqua/pp_all.json`
+rồi `python scripts/snapshot_all.py --find-tasks` để có bộ task khớp đúng 6 frame từng phần việc (`local/task_ids.csv`).
+K1/K2 kiểm trên máy tác giả, không chuyển task.
 
-| Bí danh | MSSV | Họ và tên | Phần việc (tác giả) | Task CVAT |
-| --- | --- | --- | --- | --- |
-| Vũ | 2A202603078 | Trương Tuấn Vũ | L1 | `<task ID>` |
-| Hiền | 2A202603218 | Phạm Trọng Hiện | L2 | `<task ID>` |
-| Tùng | 2A202603036 | Hà Thanh Tùng | L3 | `<task ID>` |
-| Phát | 2A202603195 | Võ Nguyễn Thành Phát | L4 | `<task ID>` |
-| Huy | 2A202603162 | Đặng Minh Huy | L5 | `<task ID>` |
+## Số liệu nền đo được từng người (r0 = pre-label, chưa ai sửa)
 
-Task mở trên máy của chính tác giả; K1 và K2 sang máy đó kiểm, không chuyển task.
-Task `DAY24-TTV-L1…L5` = `#20…#24` tạo sáng 10/12 mang frame `s05f00…s05f58` (lấy từ `Data/` chỉ có
-sequence_05) → **không khớp lịch hiện tại; chưa sửa/xoá trước khi đối chiếu và sao lưu**; Huy đối chiếu đủ sáu frame trong CVAT rồi ghi ID đúng.
+| Người | Hộp r0 | Cờ A | Hộp có cờ | Lỗi xác minh 2 phương pháp | Hộp nghi cờ nhầm | Cờ/10 hộp (nền) | Cờ/10 hộp sau cổng QC | Mục tiêu vòng 2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Vũ (L1) | 64 | 61 | 48 | 41 | 7 | 9,5 | 4,8 | ≤ 3,9 |
+| Hiện (L2) | 96 | 82 | 56 | 51 | 5 | 8,5 | 4,0 | ≤ 3,2 |
+| Tùng (L3) | 57 | 51 | 39 | 33 | 6 | 8,9 | 4,0 | ≤ 3,2 |
+| Phát (L4) | 61 | 62 | 52 | 45 | 7 | 10,2 | 5,9 | ≤ 4,7 |
+| Huy (L5) | 76 | 91 | 60 | 45 | 15 | 12,0 | 6,1 | ≤ 4,8 |
+| **Cả nhóm** | **354** | **347** | **255** | **215** | **40** | **9,8** | **4,9** | **≤ 4,0** |
 
-Mỗi người ghi một việc đã làm và một thay đổi sẽ thử ở vòng 2. Đưa phần tự đánh giá và số liệu vào báo cáo riêng của nhóm.
+- Cột "sau cổng QC" đo trên bản hiệu chỉnh tự động theo R-TTV-01/02/04a/05 (`ket-qua/snapshots/may_gate1_L*.csv`, tái lập bằng `scripts/do_nghiem.py --correct-out`).
+- Đơn vị chỉ số cải thiện: **cờ trên 10 hộp**, cùng định nghĩa, cùng Data-VF, cùng `checks.py` ở cả hai vòng (rubric 7 điểm).
+- Số lỗi đã xác minh bằng người nằm ở `ket-qua/audit_log_r1.csv`, `audit_log_r2.csv`; bảng này đo chất lượng pre-label để đặt mục tiêu, không xếp hạng ai.
 
-| Thành viên | Trách nhiệm cần hoàn thành | Bằng chứng / trạng thái |
+## Một việc đã làm · một thay đổi sẽ thử ở vòng 2
+
+| Thành viên | Một việc đã làm (có bằng chứng trong repo) | Một thay đổi sẽ thử ở vòng 2 |
 | --- | --- | --- |
-| Vũ | Chốt guideline v0/v1 và đề xuất đổi quy tắc | Bản nháp có sẵn; cần ghi người duyệt, ngày và đóng góp thực tế |
-| Hiện | Tổng hợp audit, snapshot và báo cáo thành viên hai vòng | Chờ snapshot và audit CVAT thực tế |
-| Tùng | Kiểm định 10 luật, đo precision/recall, hoàn thiện báo cáo script | Chờ kết quả kiểm thử luật và ví dụ từ hai vòng kiểm |
-| Phát | Bốc mẫu QC, quét frame, nghiệm thu và tổng hợp số gold từ coach | Chờ bộ snapshot v1 khóa và kết quả kiểm thực tế |
-| Huy | Xác nhận frame/seed/task ID, điều phối và soát hồ sơ nộp | Chờ đối chiếu task CVAT với schedule.csv |
-
-Mỗi người cập nhật việc mình đã làm sau từng chặng. Ngoài phần phụ trách chung, cả năm đều làm tác giả, K1 và K2 theo lịch.
-Phân công hồ sơ: Vũ giữ guideline, Hiện tổng hợp audit, Tùng phụ trách script, Phát nghiệm thu, Huy điều phối.
+| Vũ | Soạn `guideline_v0.md` (9 Rule ID đo được + mã riêng E9); gửi 3 đề xuất PX-01…PX-03 vào `cr_form.csv`, mỗi đề xuất kèm số đo hai phương pháp | Chạy cổng QC trước khi chuyền; mỗi ca E2 phải có số đo view Side hoặc phương pháp B, ghi `co_bi_script_co` từng dòng |
+| Hiện | Gom `schedule*.csv` + 5 snapshot `r0_L*.csv` + `do_nghiem_r0.csv` (354 dòng) | Mỗi lỗi thêm số đo vào `ghi_chu` (vd "đáy trên nền 0,45 m ở Side") trước khi chuyền máy |
+| Tùng | Viết `checks.py` 10 luật, `do_nghiem.py` đo hai phương pháp độc lập; `pp_selftest.py` = TẤT CẢ OK | Tạm ngừng dùng `R_DAY` làm lỗi chắc định, hạ ngưỡng tin cậy xuống khi hai phương pháp lệch |
+| Phát | Dựng `qc5.csv` 60 hộp (12/phần) + `qc5-frames.csv` 30 frame theo `do_nghiem.py --qc-out` | Quét 6 frame phần L4 (71 cụm nghi E5 ≤ 30 m) bằng camera trước khi ký quyết định |
+| Huy | Khóa danh sách frame 30 mã + seed + SHA256; `r0_stats.py` in lại số mỗi lần đổi ngưỡng | Giảm 15 cụm nghi E5 ở L5 (76 cụm) xuống danh sách kiểm ≤ 8 cụm/frame |

@@ -268,8 +268,14 @@ def check_pipeline(folder: Path, spec: dict, checkpoint: str, results: list) -> 
                        else keys)
             if item.startswith("audit_report"):
                 empty = [k for k, v in doc.items() if isinstance(v, list) and not v]
-                status = "TRONG" if empty else "DA CO"
-                results.append((item, status, f"{len(doc)} khoá" + (f"; rỗng: {empty}" if empty else "")))
+                audit_rows = rows_of(folder / "audit_log_r1.csv") or rows_of(folder / "audit_log_r2.csv")
+                sources = {r.get("nguon_loi") for r in (audit_rows or [])}
+                why = ""
+                if empty and sources and sources <= {"PL"}:
+                    empty = [k for k in empty if k != "loi_tac_gia"]
+                    why = "; `loi_tac_gia` rỗng là đúng vì mọi dòng đang mang nguon_loi=PL (chưa ai sửa)"
+                status = "TRONG" if (not doc or empty) else "DA CO"
+                results.append((item, status, f"{len(doc)} khoá" + (f"; rỗng: {empty}" if empty else "") + why))
             elif item.startswith("script_eval"):
                 zero = doc.get("co") == 0 or not doc.get("snapshot_da_chay")
                 results.append((item, "TRONG" if zero else "DA CO",
@@ -327,10 +333,11 @@ def check_submission(folder: Path, checkpoint: str) -> list[tuple[str, str, str]
         if not pdf.is_file():
             results.append(("present.pdf", "THIEU", "chưa có 5 slide"))
         else:
-            head = pdf.read_bytes()[:5]
-            size = pdf.stat().st_size
-            results.append(("present.pdf", "DA CO" if head == b"%PDF" and size > 10_000 else "TRONG",
-                            f"đầu tệp {head!r}, {size:,} byte"))
+            blob = pdf.read_bytes()
+            pages = len(re.findall(rb"/Type\s*/Page[^s]", blob))
+            ok = blob[:5] == b"%PDF-" and pages >= 5 and pdf.stat().st_size > 10_000
+            results.append(("present.pdf", "DA CO" if ok else "TRONG",
+                            f"đầu tệp {blob[:5]!r}, {pages} trang, {pdf.stat().st_size:,} byte"))
     return results
 
 

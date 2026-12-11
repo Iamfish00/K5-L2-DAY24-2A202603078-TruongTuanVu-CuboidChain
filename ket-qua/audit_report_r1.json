@@ -1,0 +1,105 @@
+{
+  "loi_tac_gia": [],
+  "loi_con_ton_sau_k1": [
+    {
+      "k1": "Hien",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "k1": "Hien",
+      "ma_loi": "E2",
+      "so_loi": 8
+    },
+    {
+      "k1": "Hien",
+      "ma_loi": "E5",
+      "so_loi": 6
+    },
+    {
+      "k1": "Hien",
+      "ma_loi": "E7",
+      "so_loi": 1
+    },
+    {
+      "k1": "Hien",
+      "ma_loi": "E8",
+      "so_loi": 2
+    },
+    {
+      "k1": "Huy",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "k1": "Huy",
+      "ma_loi": "E2",
+      "so_loi": 10
+    },
+    {
+      "k1": "Huy",
+      "ma_loi": "E5",
+      "so_loi": 6
+    },
+    {
+      "k1": "Huy",
+      "ma_loi": "E8",
+      "so_loi": 2
+    },
+    {
+      "k1": "Phat",
+      "ma_loi": "E1",
+      "so_loi": 1
+    },
+    {
+      "k1": "Phat",
+      "ma_loi": "E2",
+      "so_loi": 10
+    },
+    {
+      "k1": "Phat",
+      "ma_loi": "E5",
+      "so_loi": 6
+    },
+    {
+      "k1": "Tung",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "k1": "Tung",
+      "ma_loi": "E2",
+      "so_loi": 9
+    },
+    {
+      "k1": "Tung",
+      "ma_loi": "E5",
+      "so_loi": 6
+    },
+    {
+      "k1": "Tung",
+      "ma_loi": "E8",
+      "so_loi": 2
+    },
+    {
+      "k1": "Vu",
+      "ma_loi": "E1",
+      "so_loi": 2
+    },
+    {
+      "k1": "Vu",
+      "ma_loi": "E2",
+      "so_loi": 27
+    },
+    {
+      "k1": "Vu",
+      "ma_loi": "E5",
+      "so_loi": 6
+    },
+    {
+      "k1": "Vu",
+      "ma_loi": "E8",
+      "so_loi": 2
+    }
+  ]
+}

@@ -1,13 +1,17 @@
-﻿"""Tests for the content-level submission tools (no CVAT, no LiDAR needed).
+import types
+"""Tests for the content-level submission tools (no CVAT, no LiDAR needed).
 
 Run: python -m unittest discover -s tests
 """
 
 import csv
+from collections import Counter
 import importlib.util
 from pathlib import Path
 import shutil
 import tempfile
+
+import numpy as np
 import unittest
 
 def _repo_root() -> Path:
@@ -167,6 +171,65 @@ class HosoCheckTest(Fixture):
         results = []
         self.hoso.second_round_swap(self.folder, results)
         self.assertEqual(results[0][1], "LECH", "vòng 2 phải đổi chỗ K1/K2, không giữ nguyên cặp kiểm")
+
+
+
+class DoNghiemTest(unittest.TestCase):
+    """Hai phuong do doc lap va bang mau QC trong scripts/do_nghiem.py."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dn = load("do_nghiem")
+        cls.checks = cls.dn.load(ROOT / "ket-qua/checks.py")
+        rng = np.random.default_rng
+        ground = np.c_[rng(3).uniform(-30, 30, 30000), rng(4).uniform(-30, 30, 30000),
+                       np.full(30000, -1.7), np.zeros(30000)]
+        cls.pts = ground.astype("<f4")
+
+    def box(self, x=10.0, z=-0.35, yaw=0.0):
+        return {"frame": "s01f00", "id": "1", "x": x, "y": 0.0, "z": z, "l": 4.4, "w": 1.8,
+                "h": 1.5, "yaw": yaw, "cls": "Car", "occluded": False}
+
+    def test_floating_box_reported_and_adjudicated(self):
+        box = self.box()
+        ctx = self.checks.Context(self.pts, [box])
+        codes, confirm, doubt, m = self.dn.measure(self.checks, self.pts, box, ctx, -1.7)
+        self.assertIn("E2", codes)
+        self.assertIn("E2", confirm + doubt)
+        self.assertGreater(abs(m["gap_a"]), 0.3)
+
+    def test_clean_box_not_flagged_for_e2_e7(self):
+        box = self.box(z=-0.95)
+        ctx = self.checks.Context(self.pts, [box])
+        codes, _c, _d, _m = self.dn.measure(self.checks, self.pts, box, ctx, -1.7)
+        self.assertNotIn("E2", codes)
+        self.assertNotIn("E7", codes)
+
+    def test_e5_skips_points_covered_by_a_box(self):
+        rng = np.random.default_rng
+        blob = np.c_[rng(7).uniform(8.5, 11.5, 900), rng(8).uniform(-0.9, 0.9, 900),
+                     rng(9).uniform(-1.6, -0.2, 900), np.zeros(900)].astype("<f4")
+        self.assertEqual(self.dn.e5_candidates(np.vstack([self.pts, blob]), [self.box(z=-0.95)], -1.7), [],
+                         "cum diem trong hop khong duoc tinh la thieu vat")
+        far = blob.copy()
+        far[:, 0] += 13.0   # van trong pham vi 30 m, cach xa hop
+        self.assertTrue(self.dn.e5_candidates(np.vstack([self.pts, far]), [self.box(z=-0.95)], -1.7),
+                        "cum diem xa hop phai sinh nghi E5")
+
+    def test_write_qc_respects_quota_and_verdicts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = [{"lat": f"L{(i % 5) + 1}", "frame": f"s01f{i // 5:02d}", "box_id": str(i),
+                     "class": "Car", "dist_m": 12.0, "ma_loi": "E7", "xac_minh": "E7",
+                     "nghi_nho": "", "ket_luan": "sai", "npts": 40, "ho_day_A": "0.05",
+                     "ho_day_B": "0.04", "tam_lech_A": "0.6", "tam_lech_B": "0.7"}
+                    for i in range(150)]
+            args = types.SimpleNamespace(seed=1, qc_out=Path(tmp) / "qc5.csv")
+            n = self.dn.write_qc(args, {f"L{k}": ["s01f00"] for k in range(1, 6)}, rows)
+            table = list(csv.DictReader(args.qc_out.read_text(encoding="utf-8-sig").splitlines()))
+            per = Counter(r["lat"] for r in table)
+            self.assertEqual((n, len(table)), (60, 60))
+            self.assertTrue(all(v >= 10 for v in per.values()), per)
+            self.assertTrue(all(r["dung_sai"] == "sai" and r["muc"] == "chinh" for r in table))
 
 
 if __name__ == "__main__":
